@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập T7 - Tính tổng mảng | Lê Thái Bình - 241A010692</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 28px 16px;
+        }
+        header h1 {
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+        header p {
+            font-size: 14px;
+            color: #e2e8f0;
+        }
+        .badge {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 14px;
+            background-color: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 580px;
+            margin: 36px auto;
+            padding: 0 16px;
+        }
+        .card {
+            background-color: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+        .card h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: #0f172a;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+        .array-display {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+        .array-item {
+            min-width: 52px;
+            padding: 10px 14px;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            border: 1.5px solid #7dd3fc;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .sum-box {
+            background-color: #ecfdf5;
+            border: 1.5px solid #10b981;
+            color: #047857;
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-bottom: 24px;
+        }
+        .sum-label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .sum-value {
+            font-size: 38px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        .sum-formula {
+            font-size: 14px;
+            margin-top: 6px;
+            color: #065f46;
+        }
+        .custom-section {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+        .custom-section label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 10px;
+        }
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        .input-group input {
+            flex: 1;
+            min-width: 210px;
+            padding: 11px 14px;
+            font-size: 15px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+        }
+        .input-group input:focus {
+            border-color: #0284c7;
+        }
+        .btn {
+            padding: 11px 18px;
+            font-size: 14px;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+        .btn:active {
+            transform: scale(0.97);
+        }
+        .btn-primary {
+            background-color: #0284c7;
+            color: #ffffff;
+        }
+        .btn-primary:hover {
+            background-color: #0369a1;
+        }
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: #1e293b;
+        }
+        .btn-secondary:hover {
+            background-color: #cbd5e1;
+        }
+        .error-text {
+            color: #dc2626;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 10px;
+            min-height: 20px;
+        }
+        footer {
+            text-align: center;
+            padding: 16px;
+            background-color: #0f172a;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+    
+        .bt38-nav {
+            background-color: #0f172a;
+            padding: 10px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            border-bottom: 1px solid #1e293b;
+        }
+        .bt38-nav a {
+            color: #f8fafc;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 6px;
+            background-color: #1e293b;
+        }
+        .bt38-nav a:hover {
+            background-color: #0284c7;
+        }
+    </style>
+</head>
+<body>
+    <nav class="bt38-nav">
+        <a href="../index.html">&larr; Về ClinicCare (Bài 39)</a>
+        <a href="../bt38.html">Trang chủ Bài tập 38</a>
+        <a href="t4.html">T4</a>
+        <a href="t5.html">T5</a>
+        <a href="t6.html">T6</a>
+        <a href="t7.html">T7</a>
+        <a href="t8.html">T8</a>
+        <a href="k4.html">K4</a>
+        <a href="k5.html">K5</a>
+        <a href="k6.html">K6</a>
+        <a href="k7.html">K7</a>
+        <a href="k8.html">K8</a>
+    </nav>
+    <header>
+        <h1>BÀI TẬP T7 - TÍNH TỔNG MẢNG</h1>
+        <p>Khai báo mảng số [1, 5, 10, 2] và tính tổng các phần tử bằng JavaScript</p>
+        <div class="badge">Sinh viên: Lê Thái Bình | MSSV: 241A010692</div>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Các phần tử trong mảng</h2>
+            <p class="subtitle">Mảng mặc định theo đề bài: <strong>[1, 5, 10, 2]</strong></p>
+
+            <div id="arrayDisplay" class="array-display"></div>
+
+            <div class="sum-box">
+                <div class="sum-label">Tổng các phần tử trong mảng</div>
+                <div id="sumValue" class="sum-value">18</div>
+                <div id="sumFormula" class="sum-formula">1 + 5 + 10 + 2 = 18</div>
+            </div>
+
+            <div class="custom-section">
+                <label for="arrayInput">Thử với mảng số khác (ngăn cách bằng dấu phẩy):</label>
+                <div class="input-group">
+                    <input type="text" id="arrayInput" value="1, 5, 10, 2" placeholder="Ví dụ: 1, 5, 10, 2">
+                    <button type="button" id="calcBtn" class="btn btn-primary">Tính tổng</button>
+                    <button type="button" id="resetBtn" class="btn btn-secondary">Mặc định</button>
+                </div>
+                <p id="errorText" class="error-text"></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Lê Thái Bình &bull; MSSV: 241A010692 &bull; Học phần Lập trình Web
+    </footer>
+
+    <script>
+        const defaultNumbers = [1, 5, 10, 2];
+
+        const arrayDisplay = document.getElementById("arrayDisplay");
+        const sumValue = document.getElementById("sumValue");
+        const sumFormula = document.getElementById("sumFormula");
+        const arrayInput = document.getElementById("arrayInput");
+        const calcBtn = document.getElementById("calcBtn");
+        const resetBtn = document.getElementById("resetBtn");
+        const errorText = document.getElementById("errorText");
+
+        function renderSum(numbers) {
+            arrayDisplay.innerHTML = "";
+
+            numbers.forEach(function (num) {
+                const item = document.createElement("span");
+                item.className = "array-item";
+                item.textContent = num;
+                arrayDisplay.appendChild(item);
+            });
+
+            const total = numbers.reduce(function (acc, current) {
+                return acc + current;
+            }, 0);
+
+            sumValue.textContent = total;
+            sumFormula.textContent = numbers.join(" + ") + " = " + total;
+            errorText.textContent = "";
+        }
+
+        function handleCalculate() {
+            const raw = arrayInput.value.trim();
+            if (raw === "") {
+                errorText.textContent = "Vui lòng nhập ít nhất một số.";
+                return;
+            }
+
+            const parts = raw.split(",").map(function (s) {
+                return s.trim();
+            }).filter(function (s) {
+                return s !== "";
+            });
+
+            const numbers = parts.map(Number);
+
+            if (numbers.length === 0 || numbers.some(isNaN)) {
+                errorText.textContent = "Dữ liệu không hợp lệ. Vui lòng chỉ nhập các số ngăn cách bằng dấu phẩy.";
+                return;
+            }
+
+            renderSum(numbers);
+        }
+
+        calcBtn.addEventListener("click", handleCalculate);
+
+        arrayInput.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+                handleCalculate();
+            }
+        });
+
+        resetBtn.addEventListener("click", function () {
+            arrayInput.value = defaultNumbers.join(", ");
+            renderSum(defaultNumbers);
+        });
+
+        renderSum(defaultNumbers);
+    </script>
+</body>
+</html>

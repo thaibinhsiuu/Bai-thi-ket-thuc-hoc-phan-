@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập T6 - Kiểm tra số chẵn/lẻ | Lê Thái Bình - 241A010692</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 28px 16px;
+        }
+        header h1 {
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+        header p {
+            font-size: 14px;
+            color: #e2e8f0;
+        }
+        .badge {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 14px;
+            background-color: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 540px;
+            margin: 36px auto;
+            padding: 0 16px;
+        }
+        .card {
+            background-color: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+        .card h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: #0f172a;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 22px;
+        }
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .input-group input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 16px;
+            font-size: 16px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+        .input-group input:focus {
+            border-color: #0284c7;
+        }
+        .btn {
+            padding: 12px 22px;
+            font-size: 15px;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+        .btn:active {
+            transform: scale(0.97);
+        }
+        .btn-check {
+            background-color: #0284c7;
+            color: #ffffff;
+        }
+        .btn-check:hover {
+            background-color: #0369a1;
+        }
+        .btn-clear {
+            background-color: #e2e8f0;
+            color: #1e293b;
+        }
+        .btn-clear:hover {
+            background-color: #cbd5e1;
+        }
+        .result-box {
+            display: none;
+            padding: 18px 20px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 8px;
+            border: 1.5px solid transparent;
+        }
+        .result-box.even {
+            display: block;
+            background-color: #ecfdf5;
+            border-color: #10b981;
+            color: #047857;
+        }
+        .result-box.odd {
+            display: block;
+            background-color: #eff6ff;
+            border-color: #3b82f6;
+            color: #1d4ed8;
+        }
+        .result-box.error {
+            display: block;
+            background-color: #fef2f2;
+            border-color: #ef4444;
+            color: #b91c1c;
+        }
+        .detail-text {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 6px;
+            opacity: 0.9;
+        }
+        footer {
+            text-align: center;
+            padding: 16px;
+            background-color: #0f172a;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+    
+        .bt38-nav {
+            background-color: #0f172a;
+            padding: 10px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            border-bottom: 1px solid #1e293b;
+        }
+        .bt38-nav a {
+            color: #f8fafc;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 6px;
+            background-color: #1e293b;
+        }
+        .bt38-nav a:hover {
+            background-color: #0284c7;
+        }
+    </style>
+</head>
+<body>
+    <nav class="bt38-nav">
+        <a href="../index.html">&larr; Về ClinicCare (Bài 39)</a>
+        <a href="../bt38.html">Trang chủ Bài tập 38</a>
+        <a href="t4.html">T4</a>
+        <a href="t5.html">T5</a>
+        <a href="t6.html">T6</a>
+        <a href="t7.html">T7</a>
+        <a href="t8.html">T8</a>
+        <a href="k4.html">K4</a>
+        <a href="k5.html">K5</a>
+        <a href="k6.html">K6</a>
+        <a href="k7.html">K7</a>
+        <a href="k8.html">K8</a>
+    </nav>
+    <header>
+        <h1>BÀI TẬP T6 - KIỂM TRA SỐ CHẴN / LẺ</h1>
+        <p>Nhập một số nguyên và kiểm tra bằng JavaScript</p>
+        <div class="badge">Sinh viên: Lê Thái Bình | MSSV: 241A010692</div>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Nhập số cần kiểm tra</h2>
+            <p class="subtitle">Hệ thống sẽ kiểm tra bằng toán tử chia lấy dư (%) và hiển thị kết quả ngay lập tức.</p>
+
+            <div class="input-group">
+                <input type="text" id="numberInput" placeholder="Nhập một số nguyên (vd: 12, -7, 0)...">
+                <button type="button" id="checkBtn" class="btn btn-check">Kiểm tra</button>
+                <button type="button" id="clearBtn" class="btn btn-clear">Xóa</button>
+            </div>
+
+            <div id="resultBox" class="result-box" role="status"></div>
+        </section>
+    </main>
+
+    <footer>
+        Lê Thái Bình &bull; MSSV: 241A010692 &bull; Học phần Lập trình Web
+    </footer>
+
+    <script>
+        const numberInput = document.getElementById("numberInput");
+        const checkBtn = document.getElementById("checkBtn");
+        const clearBtn = document.getElementById("clearBtn");
+        const resultBox = document.getElementById("resultBox");
+
+        function showResult(type, title, detail) {
+            resultBox.className = "result-box " + type;
+            resultBox.innerHTML = "";
+
+            const titleNode = document.createTextNode(title);
+            resultBox.appendChild(titleNode);
+
+            if (detail) {
+                const detailSpan = document.createElement("span");
+                detailSpan.className = "detail-text";
+                detailSpan.textContent = detail;
+                resultBox.appendChild(detailSpan);
+            }
+        }
+
+        function checkEvenOdd() {
+            const rawValue = numberInput.value.trim();
+
+            if (rawValue === "") {
+                showResult("error", "Vui lòng nhập một số!", "Ô nhập liệu không được để trống.");
+                return;
+            }
+
+            const num = Number(rawValue);
+
+            if (isNaN(num) || !Number.isInteger(num)) {
+                showResult("error", "Giá trị không hợp lệ!", "Vui lòng nhập một số nguyên (ví dụ: -4, 0, 15).");
+                return;
+            }
+
+            if (num % 2 === 0) {
+                showResult("even", "Số chẵn", "Số " + num + " chia hết cho 2 (" + num + " % 2 = 0).");
+            } else {
+                showResult("odd", "Số lẻ", "Số " + num + " không chia hết cho 2 (" + num + " % 2 != 0).");
+            }
+        }
+
+        checkBtn.addEventListener("click", checkEvenOdd);
+
+        numberInput.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+                checkEvenOdd();
+            }
+        });
+
+        clearBtn.addEventListener("click", function () {
+            numberInput.value = "";
+            resultBox.className = "result-box";
+            resultBox.textContent = "";
+            numberInput.focus();
+        });
+    </script>
+</body>
+</html>

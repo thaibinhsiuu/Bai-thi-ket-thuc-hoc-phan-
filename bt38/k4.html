@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập K4 - Phân Trang Danh Sách | Lê Thái Bình - 241A010692</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 28px 16px;
+        }
+        header h1 {
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+        header p {
+            font-size: 14px;
+            color: #e2e8f0;
+        }
+        .badge {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 14px;
+            background-color: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 720px;
+            margin: 32px auto;
+            padding: 0 16px;
+        }
+        .card {
+            background-color: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 28px 24px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+        .top-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1.5px solid #e2e8f0;
+        }
+        .top-info h2 {
+            font-size: 20px;
+            color: #0f172a;
+        }
+        .status-badge {
+            background-color: #e0f2fe;
+            color: #0369a1;
+            font-size: 13.5px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+        .item-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .item-row:hover {
+            border-color: #7dd3fc;
+            background-color: #f0f9ff;
+        }
+        .item-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .item-index {
+            min-width: 34px;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #0284c7;
+            color: #ffffff;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .item-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .item-desc {
+            font-size: 13px;
+            color: #64748b;
+        }
+        .pagination {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+        .page-btn {
+            min-width: 40px;
+            height: 40px;
+            padding: 0 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            background-color: #ffffff;
+            color: #1e293b;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .page-btn:hover:not(:disabled) {
+            border-color: #0284c7;
+            color: #0284c7;
+            background-color: #f0f9ff;
+        }
+        .page-btn.active {
+            background-color: #0284c7;
+            border-color: #0284c7;
+            color: #ffffff;
+        }
+        .page-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        footer {
+            text-align: center;
+            padding: 16px;
+            background-color: #0f172a;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+        @media (max-width: 520px) {
+            .item-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+            }
+        }
+    
+        .bt38-nav {
+            background-color: #0f172a;
+            padding: 10px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            border-bottom: 1px solid #1e293b;
+        }
+        .bt38-nav a {
+            color: #f8fafc;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 6px;
+            background-color: #1e293b;
+        }
+        .bt38-nav a:hover {
+            background-color: #0284c7;
+        }
+    </style>
+</head>
+<body>
+    <nav class="bt38-nav">
+        <a href="../index.html">&larr; Về ClinicCare (Bài 39)</a>
+        <a href="../bt38.html">Trang chủ Bài tập 38</a>
+        <a href="t4.html">T4</a>
+        <a href="t5.html">T5</a>
+        <a href="t6.html">T6</a>
+        <a href="t7.html">T7</a>
+        <a href="t8.html">T8</a>
+        <a href="k4.html">K4</a>
+        <a href="k5.html">K5</a>
+        <a href="k6.html">K6</a>
+        <a href="k7.html">K7</a>
+        <a href="k8.html">K8</a>
+    </nav>
+    <header>
+        <h1>BÀI TẬP K4 - PHÂN TRANG DANH SÁCH</h1>
+        <p>Hiển thị danh sách 50 mục, mỗi trang 10 mục và điều hướng phân trang bằng JavaScript</p>
+        <div class="badge">Sinh viên: Lê Thái Bình | MSSV: 241A010692</div>
+    </header>
+
+    <main>
+        <section class="card">
+            <div class="top-info">
+                <h2>Danh sách dữ liệu (50 mục)</h2>
+                <span id="pageStatus" class="status-badge">Hiển thị 1 - 10 / 50 (Trang 1 / 5)</span>
+            </div>
+
+            <ul id="itemList" class="item-list"></ul>
+
+            <div id="pagination" class="pagination"></div>
+        </section>
+    </main>
+
+    <footer>
+        Lê Thái Bình &bull; MSSV: 241A010692 &bull; Học phần Lập trình Web
+    </footer>
+
+    <script>
+        const TOTAL_ITEMS = 50;
+        const ITEMS_PER_PAGE = 10;
+        const TOTAL_PAGES = Math.ceil(TOTAL_ITEMS / ITEMS_PER_PAGE);
+
+        const items = [];
+        for (let i = 1; i <= TOTAL_ITEMS; i++) {
+            items.push({
+                id: i,
+                title: "Mục dữ liệu số " + i,
+                detail: "Nội dung chi tiết của mục #" + String(i).padStart(2, "0")
+            });
+        }
+
+        const itemList = document.getElementById("itemList");
+        const pagination = document.getElementById("pagination");
+        const pageStatus = document.getElementById("pageStatus");
+
+        let currentPage = 1;
+
+        function renderList(page) {
+            itemList.innerHTML = "";
+
+            const startIndex = (page - 1) * ITEMS_PER_PAGE;
+            const endIndex = Math.min(startIndex + ITEMS_PER_PAGE, items.length);
+            const pageItems = items.slice(startIndex, endIndex);
+
+            pageItems.forEach(function (item) {
+                const li = document.createElement("li");
+                li.className = "item-row";
+
+                const left = document.createElement("div");
+                left.className = "item-left";
+
+                const idxSpan = document.createElement("span");
+                idxSpan.className = "item-index";
+                idxSpan.textContent = "#" + String(item.id).padStart(2, "0");
+
+                const titleSpan = document.createElement("span");
+                titleSpan.className = "item-title";
+                titleSpan.textContent = item.title;
+
+                left.appendChild(idxSpan);
+                left.appendChild(titleSpan);
+
+                const descSpan = document.createElement("span");
+                descSpan.className = "item-desc";
+                descSpan.textContent = item.detail;
+
+                li.appendChild(left);
+                li.appendChild(descSpan);
+                itemList.appendChild(li);
+            });
+
+            pageStatus.textContent =
+                "Hiển thị " + (startIndex + 1) + " - " + endIndex + " / " + TOTAL_ITEMS +
+                " (Trang " + page + " / " + TOTAL_PAGES + ")";
+        }
+
+        function renderPagination() {
+            pagination.innerHTML = "";
+
+            const prevBtn = document.createElement("button");
+            prevBtn.type = "button";
+            prevBtn.className = "page-btn";
+            prevBtn.textContent = "Trước";
+            prevBtn.disabled = currentPage === 1;
+            prevBtn.addEventListener("click", function () {
+                if (currentPage > 1) {
+                    goToPage(currentPage - 1);
+                }
+            });
+            pagination.appendChild(prevBtn);
+
+            for (let i = 1; i <= TOTAL_PAGES; i++) {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = i === currentPage ? "page-btn active" : "page-btn";
+                btn.textContent = i;
+                btn.addEventListener("click", function () {
+                    goToPage(i);
+                });
+                pagination.appendChild(btn);
+            }
+
+            const nextBtn = document.createElement("button");
+            nextBtn.type = "button";
+            nextBtn.className = "page-btn";
+            nextBtn.textContent = "Sau";
+            nextBtn.disabled = currentPage === TOTAL_PAGES;
+            nextBtn.addEventListener("click", function () {
+                if (currentPage < TOTAL_PAGES) {
+                    goToPage(currentPage + 1);
+                }
+            });
+            pagination.appendChild(nextBtn);
+        }
+
+        function goToPage(page) {
+            currentPage = page;
+            renderList(currentPage);
+            renderPagination();
+        }
+
+        goToPage(1);
+    </script>
+</body>
+</html>

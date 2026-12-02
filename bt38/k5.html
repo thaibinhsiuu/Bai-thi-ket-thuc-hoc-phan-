@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập K5 - Kéo Thả (Drag and Drop) | Lê Thái Bình - 241A010692</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            user-select: none;
+        }
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 26px 16px;
+        }
+        header h1 {
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+        header p {
+            font-size: 14px;
+            color: #e2e8f0;
+        }
+        .badge {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 14px;
+            background-color: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 860px;
+            margin: 28px auto;
+            padding: 0 16px;
+        }
+        .toolbar {
+            background-color: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 14px 18px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+        }
+        .status-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #0369a1;
+        }
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .btn {
+            padding: 9px 16px;
+            font-size: 14px;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+        .btn:active {
+            transform: scale(0.97);
+        }
+        .btn-primary {
+            background-color: #0284c7;
+            color: #ffffff;
+        }
+        .btn-primary:hover {
+            background-color: #0369a1;
+        }
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: #1e293b;
+        }
+        .btn-secondary:hover {
+            background-color: #cbd5e1;
+        }
+        .stage {
+            position: relative;
+            width: 100%;
+            height: 460px;
+            background-color: #ffffff;
+            background-image: radial-gradient(#cbd5e1 1.2px, transparent 1.2px);
+            background-size: 24px 24px;
+            border: 2px dashed #0284c7;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+        .draggable {
+            position: absolute;
+            width: 170px;
+            padding: 16px 14px;
+            border-radius: 12px;
+            color: #ffffff;
+            cursor: grab;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+            transition: box-shadow 0.2s ease, transform 0.15s ease;
+        }
+        .draggable.dragging {
+            cursor: grabbing;
+            box-shadow: 0 14px 28px rgba(15, 23, 42, 0.28);
+            transform: scale(1.03);
+        }
+        .box-1 {
+            background: linear-gradient(135deg, #2563eb, #0284c7);
+            left: 40px;
+            top: 40px;
+        }
+        .box-2 {
+            background: linear-gradient(135deg, #0d9488, #14b8a6);
+            left: 250px;
+            top: 130px;
+        }
+        .box-3 {
+            background: linear-gradient(135deg, #d97706, #f59e0b);
+            left: 460px;
+            top: 220px;
+        }
+        .box-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .box-coords {
+            font-size: 13px;
+            opacity: 0.92;
+            font-family: Consolas, monospace;
+        }
+        footer {
+            text-align: center;
+            padding: 16px;
+            background-color: #0f172a;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+    
+        .bt38-nav {
+            background-color: #0f172a;
+            padding: 10px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            border-bottom: 1px solid #1e293b;
+        }
+        .bt38-nav a {
+            color: #f8fafc;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 6px;
+            background-color: #1e293b;
+        }
+        .bt38-nav a:hover {
+            background-color: #0284c7;
+        }
+    </style>
+</head>
+<body>
+    <nav class="bt38-nav">
+        <a href="../index.html">&larr; Về ClinicCare (Bài 39)</a>
+        <a href="../bt38.html">Trang chủ Bài tập 38</a>
+        <a href="t4.html">T4</a>
+        <a href="t5.html">T5</a>
+        <a href="t6.html">T6</a>
+        <a href="t7.html">T7</a>
+        <a href="t8.html">T8</a>
+        <a href="k4.html">K4</a>
+        <a href="k5.html">K5</a>
+        <a href="k6.html">K6</a>
+        <a href="k7.html">K7</a>
+        <a href="k8.html">K8</a>
+    </nav>
+    <header>
+        <h1>BÀI TẬP K5 - KÉO THẢ (DRAG AND DROP)</h1>
+        <p>Kéo phần tử &lt;div&gt; bất kỳ và thả ở vị trí mới bằng sự kiện mousedown, mousemove, mouseup</p>
+        <div class="badge">Sinh viên: Lê Thái Bình | MSSV: 241A010692</div>
+    </header>
+
+    <main>
+        <div class="toolbar">
+            <span id="statusText" class="status-text">Nhấn giữ chuột vào một khối bất kỳ để kéo và thả sang vị trí mới.</span>
+            <div class="btn-group">
+                <button type="button" id="addBoxBtn" class="btn btn-primary">Thêm khối mới</button>
+                <button type="button" id="resetBtn" class="btn btn-secondary">Đặt lại vị trí</button>
+            </div>
+        </div>
+
+        <div id="stage" class="stage">
+            <div class="draggable box-1" data-name="Khối 1" data-init-x="40" data-init-y="40">
+                <div class="box-title">Khối 1 (HTML)</div>
+                <div class="box-coords">X: 40px | Y: 40px</div>
+            </div>
+
+            <div class="draggable box-2" data-name="Khối 2" data-init-x="250" data-init-y="130">
+                <div class="box-title">Khối 2 (CSS)</div>
+                <div class="box-coords">X: 250px | Y: 130px</div>
+            </div>
+
+            <div class="draggable box-3" data-name="Khối 3" data-init-x="460" data-init-y="220">
+                <div class="box-title">Khối 3 (JavaScript)</div>
+                <div class="box-coords">X: 460px | Y: 220px</div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        Lê Thái Bình &bull; MSSV: 241A010692 &bull; Học phần Lập trình Web
+    </footer>
+
+    <script>
+        const stage = document.getElementById("stage");
+        const statusText = document.getElementById("statusText");
+        const addBoxBtn = document.getElementById("addBoxBtn");
+        const resetBtn = document.getElementById("resetBtn");
+
+        let activeBox = null;
+        let offsetX = 0;
+        let offsetY = 0;
+        let topZIndex = 10;
+        let boxCount = 3;
+
+        function updateCoordsText(el, x, y) {
+            const coordsEl = el.querySelector(".box-coords");
+            if (coordsEl) {
+                coordsEl.textContent = "X: " + Math.round(x) + "px | Y: " + Math.round(y) + "px";
+            }
+        }
+
+        function attachDragEvents(el) {
+            el.addEventListener("mousedown", function (e) {
+                activeBox = el;
+                topZIndex++;
+                activeBox.style.zIndex = topZIndex;
+                activeBox.classList.add("dragging");
+
+                const boxRect = activeBox.getBoundingClientRect();
+                offsetX = e.clientX - boxRect.left;
+                offsetY = e.clientY - boxRect.top;
+
+                statusText.textContent = "Đang kéo: " + activeBox.dataset.name;
+            });
+        }
+
+        document.addEventListener("mousemove", function (e) {
+            if (!activeBox) return;
+
+            const stageRect = stage.getBoundingClientRect();
+            let newX = e.clientX - stageRect.left - offsetX;
+            let newY = e.clientY - stageRect.top - offsetY;
+
+            const maxX = stage.clientWidth - activeBox.offsetWidth;
+            const maxY = stage.clientHeight - activeBox.offsetHeight;
+
+            if (newX < 0) newX = 0;
+            if (newY < 0) newY = 0;
+            if (newX > maxX) newX = maxX;
+            if (newY > maxY) newY = maxY;
+
+            activeBox.style.left = newX + "px";
+            activeBox.style.top = newY + "px";
+            updateCoordsText(activeBox, newX, newY);
+        });
+
+        document.addEventListener("mouseup", function () {
+            if (!activeBox) return;
+
+            const finalX = parseInt(activeBox.style.left) || 0;
+            const finalY = parseInt(activeBox.style.top) || 0;
+            statusText.textContent =
+                "Đã thả " + activeBox.dataset.name + " tại vị trí (X: " + finalX + "px, Y: " + finalY + "px)";
+
+            activeBox.classList.remove("dragging");
+            activeBox = null;
+        });
+
+        document.querySelectorAll(".draggable").forEach(attachDragEvents);
+
+        const colors = [
+            "linear-gradient(135deg, #7c3aed, #a855f7)",
+            "linear-gradient(135deg, #be123c, #f43f5e)",
+            "linear-gradient(135deg, #059669, #34d399)",
+            "linear-gradient(135deg, #1d4ed8, #38bdf8)"
+        ];
+
+        addBoxBtn.addEventListener("click", function () {
+            boxCount++;
+            const newBox = document.createElement("div");
+            newBox.className = "draggable";
+            newBox.dataset.name = "Khối " + boxCount;
+
+            const randX = Math.floor(Math.random() * Math.max(20, stage.clientWidth - 180));
+            const randY = Math.floor(Math.random() * Math.max(20, stage.clientHeight - 90));
+
+            newBox.style.background = colors[(boxCount - 1) % colors.length];
+            newBox.style.left = randX + "px";
+            newBox.style.top = randY + "px";
+            topZIndex++;
+            newBox.style.zIndex = topZIndex;
+
+            const titleDiv = document.createElement("div");
+            titleDiv.className = "box-title";
+            titleDiv.textContent = "Khối " + boxCount;
+
+            const coordsDiv = document.createElement("div");
+            coordsDiv.className = "box-coords";
+            coordsDiv.textContent = "X: " + randX + "px | Y: " + randY + "px";
+
+            newBox.appendChild(titleDiv);
+            newBox.appendChild(coordsDiv);
+            stage.appendChild(newBox);
+            attachDragEvents(newBox);
+
+            statusText.textContent = "Đã thêm Khối " + boxCount + ". Nhấn giữ chuột để kéo thả.";
+        });
+
+        resetBtn.addEventListener("click", function () {
+            const boxes = stage.querySelectorAll(".draggable");
+            boxes.forEach(function (box) {
+                if (box.dataset.initX && box.dataset.initY) {
+                    const x = Number(box.dataset.initX);
+                    const y = Number(box.dataset.initY);
+                    box.style.left = x + "px";
+                    box.style.top = y + "px";
+                    updateCoordsText(box, x, y);
+                } else {
+                    box.remove();
+                }
+            });
+            boxCount = 3;
+            statusText.textContent = "Đã đặt lại các khối về vị trí ban đầu.";
+        });
+    </script>
+</body>
+</html>

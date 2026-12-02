@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập T4 - Chuyển đổi Dark Mode | Lê Thái Bình - 241A010692</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+        body.dark {
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 28px 16px;
+            transition: background 0.35s ease;
+        }
+        body.dark header {
+            background: linear-gradient(135deg, #020617 0%, #1e293b 100%);
+        }
+        header h1 {
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+        header p {
+            font-size: 14px;
+            color: #e2e8f0;
+        }
+        .badge {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 14px;
+            background-color: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 640px;
+            margin: 36px auto;
+            padding: 0 16px;
+        }
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+            transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        body.dark .card {
+            background-color: #1e293b;
+            border-color: #334155;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+        .mode-pill {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 700;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            margin-bottom: 18px;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+        body.dark .mode-pill {
+            background-color: rgba(56, 189, 248, 0.18);
+            color: #7dd3fc;
+        }
+        .card h2 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        .card p {
+            font-size: 15px;
+            color: #475569;
+            margin-bottom: 24px;
+            line-height: 1.6;
+            transition: color 0.35s ease;
+        }
+        body.dark .card p {
+            color: #cbd5e1;
+        }
+        .toggle-btn {
+            padding: 12px 26px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+            background-color: #0284c7;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.25s ease, transform 0.15s ease;
+        }
+        .toggle-btn:hover {
+            background-color: #0369a1;
+        }
+        .toggle-btn:active {
+            transform: scale(0.97);
+        }
+        body.dark .toggle-btn {
+            background-color: #38bdf8;
+            color: #0f172a;
+        }
+        body.dark .toggle-btn:hover {
+            background-color: #7dd3fc;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-top: 24px;
+            text-align: left;
+        }
+        .info-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 14px;
+            transition: background-color 0.35s ease, border-color 0.35s ease;
+        }
+        body.dark .info-box {
+            background-color: #0f172a;
+            border-color: #334155;
+        }
+        .info-box strong {
+            display: block;
+            font-size: 13px;
+            color: #0284c7;
+            margin-bottom: 4px;
+        }
+        body.dark .info-box strong {
+            color: #38bdf8;
+        }
+        .info-box span {
+            font-size: 14px;
+        }
+        footer {
+            text-align: center;
+            padding: 16px;
+            background-color: #0f172a;
+            color: #94a3b8;
+            font-size: 13px;
+            border-top: 1px solid #1e293b;
+        }
+    
+        .bt38-nav {
+            background-color: #0f172a;
+            padding: 10px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            border-bottom: 1px solid #1e293b;
+        }
+        .bt38-nav a {
+            color: #f8fafc;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 6px;
+            background-color: #1e293b;
+        }
+        .bt38-nav a:hover {
+            background-color: #0284c7;
+        }
+    </style>
+</head>
+<body>
+    <nav class="bt38-nav">
+        <a href="../index.html">&larr; Về ClinicCare (Bài 39)</a>
+        <a href="../bt38.html">Trang chủ Bài tập 38</a>
+        <a href="t4.html">T4</a>
+        <a href="t5.html">T5</a>
+        <a href="t6.html">T6</a>
+        <a href="t7.html">T7</a>
+        <a href="t8.html">T8</a>
+        <a href="k4.html">K4</a>
+        <a href="k5.html">K5</a>
+        <a href="k6.html">K6</a>
+        <a href="k7.html">K7</a>
+        <a href="k8.html">K8</a>
+    </nav>
+    <header>
+        <h1>BÀI TẬP T4 - CHUYỂN ĐỔI DARK MODE</h1>
+        <p>Sử dụng JavaScript classList.toggle("dark") trên phần tử &lt;body&gt;</p>
+        <div class="badge">Sinh viên: Lê Thái Bình | MSSV: 241A010692</div>
+    </header>
+
+    <main>
+        <section class="card">
+            <div id="modeStatus" class="mode-pill">Chế độ hiện tại: Giao diện Sáng (Light Mode)</div>
+            <h2>Trải nghiệm Chuyển đổi Giao diện Sáng / Tối</h2>
+            <p>Nhấn nút bên dưới để thêm hoặc xóa class <strong>"dark"</strong> trên thẻ <strong>&lt;body&gt;</strong>, chuyển đổi tức thì giữa giao diện sáng và tối.</p>
+            <button type="button" id="toggleDarkBtn" class="toggle-btn">Bật Dark Mode</button>
+
+            <div class="info-grid">
+                <div class="info-box">
+                    <strong>Phương thức JS</strong>
+                    <span>document.body.classList.toggle("dark")</span>
+                </div>
+                <div class="info-box">
+                    <strong>Lưu trạng thái</strong>
+                    <span>Tự động ghi nhớ bằng localStorage</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Lê Thái Bình &bull; MSSV: 241A010692 &bull; Học phần Lập trình Web
+    </footer>
+
+    <script>
+        const toggleDarkBtn = document.getElementById("toggleDarkBtn");
+        const modeStatus = document.getElementById("modeStatus");
+
+        function updateUI() {
+            const isDark = document.body.classList.contains("dark");
+            if (isDark) {
+                toggleDarkBtn.textContent = "Tắt Dark Mode (Chuyển Sáng)";
+                modeStatus.textContent = "Chế độ hiện tại: Giao diện Tối (Dark Mode)";
+            } else {
+                toggleDarkBtn.textContent = "Bật Dark Mode";
+                modeStatus.textContent = "Chế độ hiện tại: Giao diện Sáng (Light Mode)";
+            }
+        }
+
+        if (localStorage.getItem("bt_t4_theme") === "dark") {
+            document.body.classList.add("dark");
+        }
+        updateUI();
+
+        toggleDarkBtn.addEventListener("click", function () {
+            document.body.classList.toggle("dark");
+            const isDark = document.body.classList.contains("dark");
+            localStorage.setItem("bt_t4_theme", isDark ? "dark" : "light");
+            updateUI();
+        });
+    </script>
+</body>
+</html>

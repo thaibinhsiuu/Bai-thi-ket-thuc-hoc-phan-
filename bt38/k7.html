@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập K7 - Hiệu Ứng Parallax Scrolling | Lê Thái Bình - 241A010692</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .hud {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 1000;
+            background-color: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(8px);
+            border: 1.5px solid rgba(56, 189, 248, 0.5);
+            border-radius: 12px;
+            padding: 12px 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            font-size: 13px;
+            min-width: 240px;
+        }
+        .hud-title {
+            font-weight: 700;
+            color: #38bdf8;
+            margin-bottom: 6px;
+            font-size: 13.5px;
+        }
+        .hud-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+            color: #e2e8f0;
+        }
+        .hud-row strong {
+            color: #7dd3fc;
+            font-family: Consolas, monospace;
+        }
+        .speed-control {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(148, 163, 184, 0.25);
+        }
+        .speed-control label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+            color: #cbd5e1;
+        }
+        .speed-control input[type="range"] {
+            width: 100%;
+            accent-color: #38bdf8;
+            cursor: pointer;
+        }
+        .parallax-section {
+            position: relative;
+            height: 92vh;
+            min-height: 540px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            text-align: center;
+            padding: 24px;
+        }
+        .parallax-bg {
+            position: absolute;
+            top: -25%;
+            left: 0;
+            width: 100%;
+            height: 150%;
+            background-size: cover;
+            background-position: center;
+            will-change: transform;
+            z-index: 1;
+        }
+        .bg-night {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23020617'/%3E%3Cstop offset='55%25' stop-color='%231e3a8a'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1600' height='900' fill='url(%23sky)'/%3E%3Ccircle cx='1220' cy='180' r='70' fill='%23fef08a' opacity='0.92'/%3E%3Ccircle cx='180' cy='140' r='3' fill='%23ffffff'/%3E%3Ccircle cx='420' cy='90' r='2.5' fill='%23ffffff'/%3E%3Ccircle cx='680' cy='160' r='3' fill='%23ffffff'/%3E%3Ccircle cx='910' cy='110' r='2' fill='%23ffffff'/%3E%3Ccircle cx='1440' cy='130' r='3' fill='%23ffffff'/%3E%3Ccircle cx='300' cy='250' r='2' fill='%23ffffff'/%3E%3Ccircle cx='810' cy='230' r='2.5' fill='%23ffffff'/%3E%3Cpath d='M0 640 L260 390 L520 600 L820 320 L1140 580 L1400 370 L1600 540 L1600 900 L0 900 Z' fill='%231e293b' opacity='0.85'/%3E%3Cpath d='M0 720 L340 490 L680 710 L1020 460 L1340 680 L1600 560 L1600 900 L0 900 Z' fill='%230f172a'/%3E%3C/svg%3E");
+        }
+        .bg-sunset {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'%3E%3Cdefs%3E%3ClinearGradient id='sun' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23312e81'/%3E%3Cstop offset='45%25' stop-color='%23be185d'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1600' height='900' fill='url(%23sun)'/%3E%3Ccircle cx='800' cy='460' r='130' fill='%23fde047' opacity='0.9'/%3E%3Cpath d='M0 620 Q280 510 560 610 T1120 600 T1600 630 L1600 900 L0 900 Z' fill='%234c1d95' opacity='0.85'/%3E%3Cpath d='M0 710 Q320 630 640 720 T1280 700 T1600 730 L1600 900 L0 900 Z' fill='%231e1b4b'/%3E%3C/svg%3E");
+        }
+        .bg-forest {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'%3E%3Cdefs%3E%3ClinearGradient id='for' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23064e3b'/%3E%3Cstop offset='50%25' stop-color='%230d9488'/%3E%3Cstop offset='100%25' stop-color='%232dd4bf'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1600' height='900' fill='url(%23for)'/%3E%3Cpath d='M0 610 L200 410 L410 590 L690 360 L960 580 L1240 390 L1500 570 L1600 500 L1600 900 L0 900 Z' fill='%23065f46' opacity='0.85'/%3E%3Cpath d='M0 700 L280 540 L580 690 L900 500 L1220 690 L1480 560 L1600 650 L1600 900 L0 900 Z' fill='%23022c22'/%3E%3C/svg%3E");
+        }
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.32);
+            z-index: 2;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 720px;
+            background-color: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 18px;
+            padding: 36px 28px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+        }
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background-color: rgba(56, 189, 248, 0.22);
+            border: 1px solid #38bdf8;
+            color: #7dd3fc;
+            font-size: 13.5px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+        .hero-content h1,
+        .hero-content h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+        .hero-content p {
+            font-size: 16px;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+        .scroll-hint {
+            margin-top: 20px;
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 8px;
+            background-color: #0284c7;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+        }
+        .content-section {
+            background-color: #f8fafc;
+            color: #0f172a;
+            padding: 72px 20px;
+        }
+        .content-wrap {
+            max-width: 880px;
+            margin: 0 auto;
+        }
+        .content-wrap h2 {
+            font-size: 26px;
+            color: #1e3a8a;
+            margin-bottom: 14px;
+        }
+        .content-wrap p {
+            font-size: 15.5px;
+            color: #334155;
+            line-height: 1.75;
+            margin-bottom: 16px;
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-top: 24px;
+        }
+        .info-card {
+            background-color: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+        }
+        .info-card h3 {
+            font-size: 17px;
+            color: #0284c7;
+            margin-bottom: 8px;
+        }
+        .info-card p {
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 22px 16px;
+            font-size: 14px;
+            border-top: 1px solid #1e293b;
+        }
+        @media (max-width: 600px) {
+            .hud {
+                left: 12px;
+                right: 12px;
+                top: 10px;
+            }
+            .hero-content h1,
+            .hero-content h2 {
+                font-size: 24px;
+            }
+        }
+    
+        .bt38-nav {
+            background-color: #0f172a;
+            padding: 10px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            border-bottom: 1px solid #1e293b;
+        }
+        .bt38-nav a {
+            color: #f8fafc;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 6px;
+            background-color: #1e293b;
+        }
+        .bt38-nav a:hover {
+            background-color: #0284c7;
+        }
+    </style>
+</head>
+<body>
+    <nav class="bt38-nav">
+        <a href="../index.html">&larr; Về ClinicCare (Bài 39)</a>
+        <a href="../bt38.html">Trang chủ Bài tập 38</a>
+        <a href="t4.html">T4</a>
+        <a href="t5.html">T5</a>
+        <a href="t6.html">T6</a>
+        <a href="t7.html">T7</a>
+        <a href="t8.html">T8</a>
+        <a href="k4.html">K4</a>
+        <a href="k5.html">K5</a>
+        <a href="k6.html">K6</a>
+        <a href="k7.html">K7</a>
+        <a href="k8.html">K8</a>
+    </nav>
+    <aside class="hud">
+        <div class="hud-title">Lê Thái Bình | 241A010692</div>
+        <div class="hud-row">
+            <span>Vị trí cuộn (scrollY):</span>
+            <strong id="scrollVal">0px</strong>
+        </div>
+        <div class="hud-row">
+            <span>Độ lệch nền (offset):</span>
+            <strong id="offsetVal">0px</strong>
+        </div>
+        <div class="speed-control">
+            <label for="speedRange">
+                <span>Hệ số tốc độ nền:</span>
+                <strong id="speedLabel">0.50x</strong>
+            </label>
+            <input type="range" id="speedRange" min="0.1" max="0.9" step="0.05" value="0.5">
+        </div>
+    </aside>
+
+    <section class="parallax-section">
+        <div class="parallax-bg bg-night" data-parallax></div>
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <div class="badge">Bài tập K7 &bull; Sinh viên: Lê Thái Bình &bull; MSSV: 241A010692</div>
+            <h1>HIỆU ỨNG PARALLAX SCROLLING</h1>
+            <p>Sử dụng JavaScript lắng nghe sự kiện cuộn trang (scroll) để thay đổi tốc độ dịch chuyển của lớp ảnh nền chậm hơn so với nội dung phía trước, tạo cảm giác chiều sâu thị sai trực quan.</p>
+            <a href="#section-1" class="scroll-hint">Cuộn xuống để trải nghiệm &darr;</a>
+        </div>
+    </section>
+
+    <section id="section-1" class="content-section">
+        <div class="content-wrap">
+            <h2>1. Nguyên lý hoạt động của Parallax Scrolling</h2>
+            <p>Khi người dùng cuộn trang web theo chiều dọc, toàn bộ khối nội dung di chuyển với tốc độ 100% (tương ứng giá trị <strong>window.scrollY</strong>). Trong khi đó, lớp ảnh nền phía sau được JavaScript tính toán lại vị trí tương đối dựa trên khoảng cách từ khung chứa đến đỉnh màn hình nhân với hệ số tốc độ nhỏ hơn 1 (mặc định <strong>0.5x</strong>).</p>
+            <div class="cards-grid">
+                <div class="info-card">
+                    <h3>Sự kiện window.scroll</h3>
+                    <p>Bắt sự kiện cuộn liên tục kết hợp requestAnimationFrame giúp chuyển động mượt mà và hạn chế giật khung hình.</p>
+                </div>
+                <div class="info-card">
+                    <h3>GPU Transform</h3>
+                    <p>Cập nhật thuộc tính transform: translate3d(0, offset, 0) thay vì thay đổi thuộc tính top để tận dụng tăng tốc phần cứng.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Tùy chỉnh tốc độ</h3>
+                    <p>Thanh trượt ở góc trên bên phải cho phép thay đổi hệ số tốc độ nền từ 0.10x đến 0.90x ngay lập tức.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="parallax-section">
+        <div class="parallax-bg bg-sunset" data-parallax></div>
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <div class="badge">Lớp cảnh nền thứ 2</div>
+            <h2>CHIỀU SÂU KHÔNG GIAN THỊ SAI</h2>
+            <p>Quan sát cách lớp ảnh nền hoàng hôn trôi chậm hơn so với hộp chữ và hai dải nội dung sáng ở trên và dưới khi bạn tiếp tục cuộn trang.</p>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="content-wrap">
+            <h2>2. Ứng dụng thực tế trong thiết kế Web</h2>
+            <p>Hiệu ứng Parallax Scrolling thường được áp dụng cho các trang giới thiệu sản phẩm (Landing Page), hồ sơ năng lực (Portfolio) và trang kể chuyện tương tác (Scrollytelling) nhằm tăng tính thẩm mỹ và giữ chân người xem lâu hơn.</p>
+            <p>Bạn có thể kéo thanh trượt hệ số tốc độ ở bảng điều khiển góc trên bên phải để kiểm chứng rõ sự khác biệt giữa tốc độ cuộn của nền và tốc độ cuộn của nội dung.</p>
+        </div>
+    </section>
+
+    <section class="parallax-section">
+        <div class="parallax-bg bg-forest" data-parallax></div>
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <div class="badge">Lớp cảnh nền thứ 3</div>
+            <h2>HOÀN THÀNH BÀI TẬP K7</h2>
+            <p>Lê Thái Bình &bull; MSSV: 241A010692 &bull; Học phần Lập trình Web</p>
+        </div>
+    </section>
+
+    <footer>
+        Lê Thái Bình &bull; MSSV: 241A010692 &bull; Bài tập K7 - Hiệu Ứng Parallax Scrolling
+    </footer>
+
+    <script>
+        const parallaxLayers = document.querySelectorAll("[data-parallax]");
+        const scrollVal = document.getElementById("scrollVal");
+        const offsetVal = document.getElementById("offsetVal");
+        const speedRange = document.getElementById("speedRange");
+        const speedLabel = document.getElementById("speedLabel");
+
+        let parallaxSpeed = Number(speedRange.value);
+        let ticking = false;
+
+        function updateParallax() {
+            const scrollY = window.scrollY;
+            scrollVal.textContent = Math.round(scrollY) + "px";
+
+            let firstOffset = 0;
+
+            parallaxLayers.forEach(function (layer, index) {
+                const section = layer.parentElement;
+                const rect = section.getBoundingClientRect();
+                const offset = -rect.top * parallaxSpeed;
+                layer.style.transform = "translate3d(0, " + offset.toFixed(1) + "px, 0)";
+
+                if (index === 0) {
+                    firstOffset = offset;
+                }
+            });
+
+            offsetVal.textContent = Math.round(firstOffset) + "px";
+            ticking = false;
+        }
+
+        function requestUpdate() {
+            if (!ticking) {
+                window.requestAnimationFrame(updateParallax);
+                ticking = true;
+            }
+        }
+
+        window.addEventListener("scroll", requestUpdate, { passive: true });
+        window.addEventListener("resize", requestUpdate);
+
+        speedRange.addEventListener("input", function () {
+            parallaxSpeed = Number(speedRange.value);
+            speedLabel.textContent = parallaxSpeed.toFixed(2) + "x";
+            updateParallax();
+        });
+
+        updateParallax();
+    </script>
+</body>
+</html>
