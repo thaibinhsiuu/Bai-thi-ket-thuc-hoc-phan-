@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập T8 - Tạo bảng cửu chương | Lê Thái Bình - 241A010692</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 28px 16px;
+        }
+        header h1 {
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+        header p {
+            font-size: 14px;
+            color: #e2e8f0;
+        }
+        .badge {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 14px;
+            background-color: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 580px;
+            margin: 36px auto;
+            padding: 0 16px;
+        }
+        .card {
+            background-color: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+        .card h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: #0f172a;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+        .input-group input {
+            flex: 1;
+            min-width: 180px;
+            padding: 11px 14px;
+            font-size: 15px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+        }
+        .input-group input:focus {
+            border-color: #0284c7;
+        }
+        .btn {
+            padding: 11px 18px;
+            font-size: 14px;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+        .btn:active {
+            transform: scale(0.97);
+        }
+        .btn-primary {
+            background-color: #0284c7;
+            color: #ffffff;
+        }
+        .btn-primary:hover {
+            background-color: #0369a1;
+        }
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: #1e293b;
+        }
+        .btn-secondary:hover {
+            background-color: #cbd5e1;
+        }
+        .quick-numbers {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        .quick-btn {
+            width: 38px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1.5px solid #cbd5e1;
+            background-color: #f8fafc;
+            color: #1e293b;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .quick-btn:hover,
+        .quick-btn.active {
+            background-color: #0284c7;
+            border-color: #0284c7;
+            color: #ffffff;
+        }
+        .error-text {
+            color: #dc2626;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            min-height: 20px;
+        }
+        .table-container {
+            background-color: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 18px 20px;
+            text-align: left;
+        }
+        .table-title {
+            text-align: center;
+            font-size: 17px;
+            font-weight: 700;
+            color: #0369a1;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1.5px solid #e2e8f0;
+        }
+        .row-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 14px;
+            margin-bottom: 6px;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .row-item:last-child {
+            margin-bottom: 0;
+        }
+        .expr {
+            color: #334155;
+        }
+        .ans {
+            color: #0284c7;
+            font-weight: 800;
+            font-size: 17px;
+        }
+        footer {
+            text-align: center;
+            padding: 16px;
+            background-color: #0f172a;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+    
+        .bt38-nav {
+            background-color: #0f172a;
+            padding: 10px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            border-bottom: 1px solid #1e293b;
+        }
+        .bt38-nav a {
+            color: #f8fafc;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 6px;
+            background-color: #1e293b;
+        }
+        .bt38-nav a:hover {
+            background-color: #0284c7;
+        }
+    </style>
+</head>
+<body>
+    <nav class="bt38-nav">
+        <a href="../index.html">&larr; Về ClinicCare (Bài 39)</a>
+        <a href="../bt38.html">Trang chủ Bài tập 38</a>
+        <a href="t4.html">T4</a>
+        <a href="t5.html">T5</a>
+        <a href="t6.html">T6</a>
+        <a href="t7.html">T7</a>
+        <a href="t8.html">T8</a>
+        <a href="k4.html">K4</a>
+        <a href="k5.html">K5</a>
+        <a href="k6.html">K6</a>
+        <a href="k7.html">K7</a>
+        <a href="k8.html">K8</a>
+    </nav>
+    <header>
+        <h1>BÀI TẬP T8 - TẠO BẢNG CỬU CHƯƠNG</h1>
+        <p>Hiển thị bảng cửu chương của một số trong thẻ &lt;div&gt; bằng vòng lặp JavaScript</p>
+        <div class="badge">Sinh viên: Lê Thái Bình | MSSV: 241A010692</div>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Chọn số để tạo bảng cửu chương</h2>
+            <p class="subtitle">Mặc định hiển thị bảng cửu chương <strong>số 7</strong> từ 1 đến 10.</p>
+
+            <div class="input-group">
+                <input type="number" id="numberInput" value="7" placeholder="Nhập một số (vd: 7)...">
+                <button type="button" id="generateBtn" class="btn btn-primary">Tạo bảng</button>
+                <button type="button" id="resetBtn" class="btn btn-secondary">Mặc định (7)</button>
+            </div>
+
+            <div id="quickNumbers" class="quick-numbers"></div>
+
+            <p id="errorText" class="error-text"></p>
+
+            <div id="multiplicationTable" class="table-container"></div>
+        </section>
+    </main>
+
+    <footer>
+        Lê Thái Bình &bull; MSSV: 241A010692 &bull; Học phần Lập trình Web
+    </footer>
+
+    <script>
+        const numberInput = document.getElementById("numberInput");
+        const generateBtn = document.getElementById("generateBtn");
+        const resetBtn = document.getElementById("resetBtn");
+        const quickNumbers = document.getElementById("quickNumbers");
+        const errorText = document.getElementById("errorText");
+        const multiplicationTable = document.getElementById("multiplicationTable");
+
+        function updateActiveQuickBtn(num) {
+            const buttons = quickNumbers.querySelectorAll(".quick-btn");
+            buttons.forEach(function (btn) {
+                if (Number(btn.dataset.num) === num) {
+                    btn.classList.add("active");
+                } else {
+                    btn.classList.remove("active");
+                }
+            });
+        }
+
+        function renderMultiplicationTable(n) {
+            multiplicationTable.innerHTML = "";
+            errorText.textContent = "";
+
+            const title = document.createElement("div");
+            title.className = "table-title";
+            title.textContent = "Bảng cửu chương " + n;
+            multiplicationTable.appendChild(title);
+
+            for (let i = 1; i <= 10; i++) {
+                const row = document.createElement("div");
+                row.className = "row-item";
+
+                const expr = document.createElement("span");
+                expr.className = "expr";
+                expr.textContent = n + " × " + i + " =";
+
+                const ans = document.createElement("span");
+                ans.className = "ans";
+                ans.textContent = n * i;
+
+                row.appendChild(expr);
+                row.appendChild(ans);
+                multiplicationTable.appendChild(row);
+            }
+
+            updateActiveQuickBtn(n);
+        }
+
+        function handleGenerate() {
+            const raw = numberInput.value.trim();
+            if (raw === "") {
+                errorText.textContent = "Vui lòng nhập một số nguyên.";
+                return;
+            }
+
+            const num = Number(raw);
+            if (isNaN(num) || !Number.isInteger(num)) {
+                errorText.textContent = "Giá trị không hợp lệ. Vui lòng nhập một số nguyên.";
+                return;
+            }
+
+            renderMultiplicationTable(num);
+        }
+
+        for (let k = 2; k <= 9; k++) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "quick-btn";
+            btn.dataset.num = k;
+            btn.textContent = k;
+            btn.addEventListener("click", function () {
+                numberInput.value = k;
+                renderMultiplicationTable(k);
+            });
+            quickNumbers.appendChild(btn);
+        }
+
+        generateBtn.addEventListener("click", handleGenerate);
+
+        numberInput.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+                handleGenerate();
+            }
+        });
+
+        resetBtn.addEventListener("click", function () {
+            numberInput.value = 7;
+            renderMultiplicationTable(7);
+        });
+
+        renderMultiplicationTable(7);
+    </script>
+</body>
+</html>

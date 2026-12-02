@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập T5 - Đồng hồ đếm ngược | Lê Thái Bình - 241A010692</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 28px 16px;
+        }
+        header h1 {
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+        header p {
+            font-size: 14px;
+            color: #e2e8f0;
+        }
+        .badge {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 14px;
+            background-color: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 540px;
+            margin: 36px auto;
+            padding: 0 16px;
+        }
+        .card {
+            background-color: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+            transition: border-color 0.3s ease;
+        }
+        .card.warning {
+            border-color: #ef4444;
+        }
+        .status-pill {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 700;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            margin-bottom: 16px;
+        }
+        .card.warning .status-pill {
+            background-color: #fee2e2;
+            color: #b91c1c;
+        }
+        .countdown-number {
+            font-size: 84px;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.1;
+            margin: 12px 0 18px;
+            font-variant-numeric: tabular-nums;
+            transition: color 0.3s ease;
+        }
+        .card.warning .countdown-number {
+            color: #dc2626;
+        }
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background-color: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, #0284c7, #38bdf8);
+            transition: width 0.3s linear, background 0.3s ease;
+        }
+        .card.warning .progress-fill {
+            background: linear-gradient(90deg, #dc2626, #f87171);
+        }
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn {
+            padding: 11px 22px;
+            font-size: 15px;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+        .btn:active {
+            transform: scale(0.97);
+        }
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+        .btn-start {
+            background-color: #16a34a;
+            color: #ffffff;
+        }
+        .btn-start:hover:not(:disabled) {
+            background-color: #15803d;
+        }
+        .btn-stop {
+            background-color: #f59e0b;
+            color: #ffffff;
+        }
+        .btn-stop:hover:not(:disabled) {
+            background-color: #d97706;
+        }
+        .btn-reset {
+            background-color: #0284c7;
+            color: #ffffff;
+        }
+        .btn-reset:hover:not(:disabled) {
+            background-color: #0369a1;
+        }
+        .done-message {
+            margin-top: 18px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #dc2626;
+            min-height: 24px;
+        }
+        footer {
+            text-align: center;
+            padding: 16px;
+            background-color: #0f172a;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+    
+        .bt38-nav {
+            background-color: #0f172a;
+            padding: 10px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            border-bottom: 1px solid #1e293b;
+        }
+        .bt38-nav a {
+            color: #f8fafc;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 6px;
+            background-color: #1e293b;
+        }
+        .bt38-nav a:hover {
+            background-color: #0284c7;
+        }
+    </style>
+</head>
+<body>
+    <nav class="bt38-nav">
+        <a href="../index.html">&larr; Về ClinicCare (Bài 39)</a>
+        <a href="../bt38.html">Trang chủ Bài tập 38</a>
+        <a href="t4.html">T4</a>
+        <a href="t5.html">T5</a>
+        <a href="t6.html">T6</a>
+        <a href="t7.html">T7</a>
+        <a href="t8.html">T8</a>
+        <a href="k4.html">K4</a>
+        <a href="k5.html">K5</a>
+        <a href="k6.html">K6</a>
+        <a href="k7.html">K7</a>
+        <a href="k8.html">K8</a>
+    </nav>
+    <header>
+        <h1>BÀI TẬP T5 - ĐỒNG HỒ ĐẾM NGƯỢC (10 GIÂY)</h1>
+        <p>Sử dụng JavaScript setInterval() và clearInterval()</p>
+        <div class="badge">Sinh viên: Lê Thái Bình | MSSV: 241A010692</div>
+    </header>
+
+    <main>
+        <section id="timerCard" class="card">
+            <div id="statusText" class="status-pill">Sẵn sàng đếm ngược từ 10 giây</div>
+            <div id="countdownDisplay" class="countdown-number">10</div>
+
+            <div class="progress-track">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+
+            <div class="controls">
+                <button type="button" id="startBtn" class="btn btn-start">Bắt đầu</button>
+                <button type="button" id="stopBtn" class="btn btn-stop" disabled>Tạm dừng</button>
+                <button type="button" id="resetBtn" class="btn btn-reset">Đặt lại</button>
+            </div>
+
+            <p id="doneMessage" class="done-message"></p>
+        </section>
+    </main>
+
+    <footer>
+        Lê Thái Bình &bull; MSSV: 241A010692 &bull; Học phần Lập trình Web
+    </footer>
+
+    <script>
+        const timerCard = document.getElementById("timerCard");
+        const statusText = document.getElementById("statusText");
+        const countdownDisplay = document.getElementById("countdownDisplay");
+        const progressFill = document.getElementById("progressFill");
+        const startBtn = document.getElementById("startBtn");
+        const stopBtn = document.getElementById("stopBtn");
+        const resetBtn = document.getElementById("resetBtn");
+        const doneMessage = document.getElementById("doneMessage");
+
+        const TOTAL_TIME = 10;
+        let timeLeft = TOTAL_TIME;
+        let timerId = null;
+
+        function updateDisplay() {
+            countdownDisplay.textContent = timeLeft;
+            progressFill.style.width = (timeLeft / TOTAL_TIME) * 100 + "%";
+
+            if (timeLeft <= 3 && timeLeft > 0) {
+                timerCard.classList.add("warning");
+            } else if (timeLeft === 0) {
+                timerCard.classList.add("warning");
+            } else {
+                timerCard.classList.remove("warning");
+            }
+        }
+
+        function startCountdown() {
+            if (timerId !== null) return;
+            if (timeLeft <= 0) {
+                timeLeft = TOTAL_TIME;
+            }
+
+            doneMessage.textContent = "";
+            statusText.textContent = "Đang đếm ngược...";
+            startBtn.disabled = true;
+            stopBtn.disabled = false;
+            updateDisplay();
+
+            timerId = setInterval(function () {
+                timeLeft--;
+                updateDisplay();
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerId);
+                    timerId = null;
+                    statusText.textContent = "Đã kết thúc!";
+                    doneMessage.textContent = "Hết giờ! Đồng hồ đã đếm ngược về 0.";
+                    startBtn.disabled = false;
+                    stopBtn.disabled = true;
+                }
+            }, 1000);
+        }
+
+        function stopCountdown() {
+            if (timerId !== null) {
+                clearInterval(timerId);
+                timerId = null;
+                statusText.textContent = "Đã tạm dừng ở " + timeLeft + " giây";
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+            }
+        }
+
+        function resetCountdown() {
+            clearInterval(timerId);
+            timerId = null;
+            timeLeft = TOTAL_TIME;
+            timerCard.classList.remove("warning");
+            statusText.textContent = "Sẵn sàng đếm ngược từ 10 giây";
+            doneMessage.textContent = "";
+            startBtn.disabled = false;
+            stopBtn.disabled = true;
+            updateDisplay();
+        }
+
+        startBtn.addEventListener("click", startCountdown);
+        stopBtn.addEventListener("click", stopCountdown);
+        resetBtn.addEventListener("click", resetCountdown);
+
+        updateDisplay();
+    </script>
+</body>
+</html>
